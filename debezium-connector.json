@@ -1,0 +1,21 @@
+{
+    "name": "inventory-connector",
+    "config": {
+      "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+      "database.hostname": "localhost",
+      "database.port": "5430",
+      "database.user": "postgres",
+      "database.password": "postgres",
+      "database.dbname": "postgres",
+      "database.server.name": "dbserver1",
+      "table.include.list": "dbo.offer",
+      "plugin.name": "pgoutput",
+      "slot.name": "debezium",
+      "publication.name": "dbz_publication",
+      "tombstones.on.delete": "true",
+      "transforms": "unwrap",
+      "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+      "transforms.unwrap.drop.tombstones": "false",
+      "transforms.unwrap.delete.handling.mode": "rewrite"
+    }
+}
